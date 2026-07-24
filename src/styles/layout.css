@@ -1,0 +1,50 @@
+/* 顶部头部与布局 */
+.game-screen { padding: 12px; display: flex; flex-direction: column; height: 100%; gap: 12px; }
+.game-header { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: var(--bg-panel); border: 1px solid var(--border-base); border-radius: 4px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+.header-left { display: flex; flex-direction: column; gap: 6px; }
+.char-name { font-size: 20px; color: var(--gold-light); font-weight: bold; letter-spacing: 2px; }
+.char-meta { display: flex; gap: 8px; flex-wrap: wrap; }
+.meta-tag { padding: 2px 10px; background: var(--bg-dark); border: 1px solid var(--border-base); border-radius: 2px; font-size: 11px; color: var(--text-muted); }
+.header-right { display: flex; align-items: center; gap: 12px; }
+.header-info { display: flex; gap: 16px; padding: 0 8px; }
+.info-item { display: flex; flex-direction: column; align-items: center; font-size: 12px; }
+.info-label { color: var(--text-muted); }
+.info-value { color: var(--gold-primary); font-weight: bold; font-size: 15px; }
+
+/* 主容器：居中展示轮盘和文字信息 */
+.game-main { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 40px; overflow: hidden; min-height: 0; position: relative; padding: 20px 0;}
+
+/* 指针上方的文本提示区域 */
+.wheel-info-area { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 20px; width: 100%; min-height: 100px; justify-content: flex-end; }
+.latest-event-info { display: flex; flex-direction: column; gap: 8px; animation: fadeIn 0.4s ease; }
+.event-title-display { color: var(--gold-light); font-size: 22px; letter-spacing: 2px; font-weight: bold; }
+.event-desc-display { color: var(--text-muted); font-size: 13px; line-height: 1.6; }
+.placeholder-info { color: var(--text-muted); font-size: 14px; letter-spacing: 1px; opacity: 0.8; }
+
+.death-info { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.death-icon { width: 48px; height: 48px; background: rgba(156, 67, 67, 0.2); border: 1px solid var(--color-danger); color: var(--color-danger); font-size: 24px; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+.death-text { color: var(--color-danger); font-size: 20px; letter-spacing: 4px; font-weight: bold; }
+.death-reason { color: var(--text-muted); font-size: 14px; }
+
+.wheel-section { flex: 0 0 auto; display: flex; justify-content: center; align-items: center; }
+
+/* 底部进度条 */
+.game-footer { padding: 12px 16px; background: var(--bg-panel); border: 1px solid var(--border-base); border-radius: 4px; }
+.footer-realm-bar { display: flex; align-items: center; gap: 16px; font-size: 14px; }
+.realm-label { color: var(--gold-primary); letter-spacing: 2px; min-width: 60px; }
+.realm-progress { flex: 1; height: 4px; background: var(--bg-dark); border-radius: 2px; overflow: hidden; position: relative; }
+.realm-progress-fill { height: 100%; background: var(--gold-primary); transition: width 0.4s ease; }
+.realm-percent { color: var(--text-muted); min-width: 40px; text-align: right; }
+
+/* 物理压感按键设计 */
+.btn { padding: 12px 24px; border-radius: 4px; font-size: 15px; letter-spacing: 2px; border: 1px solid var(--border-gold); background: var(--bg-card); color: var(--gold-primary); transition: transform 0.1s; display: flex; justify-content: center; align-items: center;}
+.btn:active { transform: scale(0.96); background: var(--bg-card-hover); }
+.btn-primary { background: var(--gold-dark); color: var(--bg-dark); border-color: var(--gold-light); font-weight: bold; }
+.btn-primary:active { background: var(--gold-primary); }
+.btn-icon { padding: 8px 14px; background: var(--bg-card); border: 1px solid var(--border-base); border-radius: 4px; color: var(--text-main); font-size: 13px; letter-spacing: 2px; transition: transform 0.1s;}
+.btn-icon:active { transform: scale(0.95); border-color: var(--gold-primary); color: var(--gold-light); }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

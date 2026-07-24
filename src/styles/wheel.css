@@ -1,0 +1,29 @@
+.wheel-container { display: flex; flex-direction: column; align-items: center; gap: 24px; position: relative; }
+
+/* 取消不必要的呼吸灯与赛博发光，换成古风罗盘 */
+.wheel-outer { position: relative; width: 220px; height: 220px; margin: 0 auto; }
+.wheel-inner { position: absolute; inset: 0; border-radius: 50%; background: var(--bg-panel); border: 3px solid var(--gold-dark); box-shadow: inset 0 0 20px rgba(0,0,0,0.8), 0 8px 24px rgba(0,0,0,0.6); transition: transform 0.1s linear; }
+
+.wheel-circle { position: absolute; border-radius: 50%; border: 1px solid var(--border-base); top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.outer-circle { width: 85%; height: 85%; border-style: dashed; }
+.middle-circle { width: 55%; height: 55%; border-color: var(--border-gold); }
+.inner-circle { width: 28%; height: 28%; background: var(--bg-dark); border: 2px solid var(--gold-dark); }
+
+/* 高级阴阳鱼 */
+.wheel-taiji { position: absolute; top: 50%; left: 50%; width: 28%; height: 28%; transform: translate(-50%, -50%); border-radius: 50%; background: linear-gradient(90deg, var(--bg-dark) 50%, var(--gold-light) 50%); border: 1px solid var(--gold-dark); overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.5);}
+.wheel-taiji::before, .wheel-taiji::after { content: ''; position: absolute; width: 50%; height: 50%; border-radius: 50%; }
+.wheel-taiji::before { top: 0; left: 25%; background: var(--gold-light); }
+.wheel-taiji::after { bottom: 0; left: 25%; background: var(--bg-dark); }
+
+.wheel-zodiac { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.zodiac-char { position: absolute; font-size: 18px; color: var(--gold-primary); font-weight: bold; text-shadow: 0 2px 4px rgba(0,0,0,0.8); }
+
+.wheel-pointer { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 10px solid transparent; border-right: 10px solid transparent; border-top: 18px solid var(--color-danger); filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); z-index: 5; }
+
+/* 立体实感点击按钮 */
+.spin-button { padding: 16px 48px; background: var(--gold-primary); color: var(--bg-dark); border-radius: 4px; font-size: 18px; letter-spacing: 4px; font-weight: bold; border: 1px solid var(--gold-light); box-shadow: 0 6px 0 var(--gold-dark); transition: transform 0.1s, box-shadow 0.1s; }
+.spin-button:active:not(.disabled):not(.spinning) { transform: translateY(6px); box-shadow: 0 0 0 var(--gold-dark); }
+.spin-button.spinning { background: var(--text-dark); border-color: var(--text-muted); box-shadow: 0 6px 0 #2a2a2a; color: var(--text-muted); cursor: not-allowed; }
+.spin-button.disabled { background: var(--bg-card); color: var(--text-muted); border-color: var(--border-base); box-shadow: 0 6px 0 #111; cursor: not-allowed; }
+
+.wheel-result-tag { position: absolute; bottom: -20px; background: var(--bg-card); border: 1px solid var(--border-gold); padding: 4px 16px; border-radius: 2px; color: var(--gold-light); font-size: 13px; letter-spacing: 2px; box-shadow: 0 4px 10px rgba(0,0,0,0.5); }

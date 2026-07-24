@@ -1,0 +1,45 @@
+/* 事件卡片弹窗控制层 */
+.event-modal-overlay { align-items: center; justify-content: center; z-index: 120; }
+
+/* 居中的纸纸/卷轴风格古朴卡片 */
+.event-card { 
+  padding: 24px; 
+  background: var(--bg-card); 
+  border: 1px solid var(--border-gold); 
+  border-radius: 8px; 
+  box-shadow: 0 10px 40px rgba(0,0,0,0.8); 
+  opacity: 0; 
+  transform: scale(0.95); 
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+  position: relative; 
+  margin: 0 20px; 
+  width: calc(100% - 40px); 
+  max-width: 400px; 
+  max-height: 80vh; 
+  overflow-y: auto; 
+}
+.event-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: var(--gold-dark); }
+.event-card.visible { opacity: 1; transform: scale(1); }
+
+.event-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.event-category { padding: 4px 10px; border: 1px solid var(--border-base); color: var(--gold-primary); font-size: 12px; border-radius: 2px; letter-spacing: 2px; }
+.event-risk { padding: 4px 10px; border-radius: 2px; font-size: 12px; letter-spacing: 2px; border: 1px solid; }
+
+.risk-safe { color: var(--color-success); border-color: var(--color-success); }
+.risk-normal { color: var(--text-main); border-color: var(--border-base); }
+.risk-risky { color: #d48c46; border-color: #d48c46; }
+.risk-deadly { color: var(--color-danger); border-color: var(--color-danger); }
+
+.event-title { font-size: 24px; color: var(--gold-light); margin-bottom: 16px; font-weight: normal; border-bottom: 1px dashed var(--border-base); padding-bottom: 12px; letter-spacing: 4px; }
+.event-description { color: var(--text-muted); margin-bottom: 24px; font-size: 13px; line-height: 1.6; }
+
+.event-result { padding: 16px; background: var(--bg-panel); border-left: 3px solid var(--gold-dark); margin-bottom: 20px; border-radius: 0 4px 4px 0; }
+.result-label { color: var(--gold-primary); font-size: 13px; letter-spacing: 4px; margin-bottom: 8px; }
+.result-text { color: var(--gold-light); font-size: 15px; line-height: 1.8; }
+
+.effects-label { color: var(--text-muted); font-size: 13px; letter-spacing: 4px; margin-bottom: 12px; }
+.effects-list { list-style: none; padding: 0; }
+.effect-item { padding: 6px 0 6px 20px; color: var(--text-main); font-size: 14px; position: relative; }
+.effect-item::before { content: '◈'; position: absolute; left: 0; color: var(--gold-dark); font-size: 12px; top: 8px; }
+
+.event-actions { display: flex; justify-content: center; margin-top: 24px; }

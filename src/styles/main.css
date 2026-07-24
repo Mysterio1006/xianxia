@@ -1,0 +1,13 @@
+/* src/styles/main.css */
+@import './variables.css';
+@import './reset.css';
+@import './layout.css';
+@import './wheel.css';
+@import './event.css';
+@import './panel.css';
+
+/* 以下可补充极少量的独立 UI，比如 Toast 和其他零碎覆盖 */
+.toast { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 200; pointer-events: auto; transition: opacity 0.2s ease; }
+.toast-visible { opacity: 1; }
+.toast-hidden { opacity: 0; }
+.toast-content { padding: 16px 32px; background: rgba(13, 16, 21, 0.95); border: 1px solid var(--gold-dark); border-radius: 4px; color: var(--gold-light); font-size: 15px; letter-spacing: 2px; box-shadow: 0 8px 30px rgba(0,0,0,0.8); text-align: center; max-width: 80vw; }

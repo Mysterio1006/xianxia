@@ -1,0 +1,296 @@
+// src/data/endings.ts
+// 结局定义
+
+import type { EndingDef } from '../types/data';
+
+export const ENDINGS: EndingDef[] = [
+  // ===== 飞升类结局 =====
+  {
+    id: 'ascension-true-immortal',
+    title: '飞升真仙',
+    description: '历经九重天劫，飞升仙界，成就真仙之位。从此长生不老，逍遥天地间。',
+    category: 'ascension',
+    achievement: '渡劫成功，飞升仙界',
+    rarity: 'epic',
+  },
+  {
+    id: 'ascension-golden-immortal',
+    title: '飞升金仙',
+    description: '渡劫成功后继续修炼，成就金仙之位。可开辟小千世界，威震三界。',
+    category: 'ascension',
+    achievement: '飞升后修炼至金仙',
+    rarity: 'legendary',
+  },
+  {
+    id: 'ascension-daluo',
+    title: '大罗金仙',
+    description: '修至大罗金仙，过去现在未来合一，无处不在，无时不有。与道同在。',
+    category: 'ascension',
+    achievement: '修至大罗金仙',
+    rarity: 'mythic',
+  },
+  // ===== 仙位类结局 =====
+  {
+    id: 'ending-sword-immortal',
+    title: '剑仙之位',
+    description: '完成剑仙考核，成就剑仙之位。一剑可斩星辰，威震仙界。',
+    category: 'immortal',
+    achievement: '完成剑仙考核',
+    rarity: 'epic',
+  },
+  {
+    id: 'ending-pill-immortal',
+    title: '丹仙之位',
+    description: '完成丹仙考核，成就丹仙之位。可炼制仙丹，普度众生。',
+    category: 'immortal',
+    achievement: '完成丹仙考核',
+    rarity: 'epic',
+  },
+  {
+    id: 'ending-sword-emperor',
+    title: '剑帝之位',
+    description: '完成剑帝考核，成就剑帝之位。一剑可斩大道，万剑之尊。',
+    category: 'immortal',
+    achievement: '完成剑帝考核',
+    rarity: 'legendary',
+  },
+  {
+    id: 'ending-immortal-emperor',
+    title: '仙帝之位',
+    description: '完成仙帝考核，成就仙帝之位。统御万仙，威震三界。',
+    category: 'immortal',
+    achievement: '完成仙帝考核',
+    rarity: 'mythic',
+  },
+  {
+    id: 'ending-dao-ancestor',
+    title: '道祖之位',
+    description: '完成道祖考核，成就道祖之位。与道同在，无处不在。',
+    category: 'immortal',
+    achievement: '完成道祖考核',
+    rarity: 'mythic',
+  },
+  {
+    id: 'ending-chaos-ancestor',
+    title: '混沌祖仙',
+    description: '完成混沌祖仙考核，成就混沌祖仙之位。开天辟地，超脱一切。',
+    category: 'immortal',
+    achievement: '完成混沌祖仙考核',
+    rarity: 'mythic',
+  },
+  // ===== 死亡类结局 =====
+  {
+    id: 'death-tribulation',
+    title: '陨落于天劫',
+    description: '渡劫失败，魂飞魄散。修仙之路，九死一生，劫难无数，终究未能渡过。',
+    category: 'death',
+    achievement: '渡劫失败',
+    rarity: 'common',
+  },
+  {
+    id: 'death-cultivation-deviation',
+    title: '走火入魔',
+    description: '修炼过度走火入魔，神智崩溃，自爆而亡。',
+    category: 'death',
+    achievement: '走火入魔',
+    rarity: 'common',
+  },
+  {
+    id: 'death-betrayal',
+    title: '死于背叛',
+    description: '被同门或道侣背叛，命丧黄泉。修仙界尔虞我诈，终是错信于人。',
+    category: 'death',
+    achievement: '被背叛',
+    rarity: 'common',
+  },
+  {
+    id: 'death-demonic-cultivation',
+    title: '魔功反噬',
+    description: '修炼魔功反噬，化为飞灰。贪图速成，终究自食恶果。',
+    category: 'death',
+    achievement: '魔功反噬',
+    rarity: 'common',
+  },
+  {
+    id: 'death-heart-demon',
+    title: '心魔劫',
+    description: '心魔入侵，神智崩溃而亡。心境不稳，终究被心魔吞噬。',
+    category: 'death',
+    achievement: '心魔入侵',
+    rarity: 'common',
+  },
+  {
+    id: 'death-old-age',
+    title: '寿元耗尽',
+    description: '寿元耗尽，寿终正寝。修仙未成，凡人寿元有尽，终究化为尘土。',
+    category: 'death',
+    achievement: '寿元耗尽',
+    rarity: 'common',
+  },
+  {
+    id: 'death-combat',
+    title: '战死沙场',
+    description: '在战斗中被强敌所杀，命丧黄泉。修仙界弱肉强食，终究技不如人。',
+    category: 'death',
+    achievement: '战死',
+    rarity: 'common',
+  },
+  {
+    id: 'death-massacre',
+    title: '陨落于围攻',
+    description: '被群修围攻，寡不敌众，命丧黄泉。',
+    category: 'death',
+    achievement: '被围攻',
+    rarity: 'common',
+  },
+  // ===== 超脱类结局 =====
+  {
+    id: 'transcend-dao',
+    title: '超脱大道',
+    description: '超脱大道束缚，不在五行中，跳出三界外。从此逍遥自在，无拘无束。',
+    category: 'transcend',
+    achievement: '超脱大道',
+    rarity: 'mythic',
+  },
+  {
+    id: 'transcend-reincarnation',
+    title: '跳出轮回',
+    description: '跳出轮回束缚，从此不受轮回之苦。超越仙凡，逍遥自在。',
+    category: 'transcend',
+    achievement: '跳出轮回',
+    rarity: 'legendary',
+  },
+  // ===== 隐居类结局 =====
+  {
+    id: 'seclusion-hermit',
+    title: '归隐山林',
+    description: '看破红尘，归隐山林。从此不问世事，潜心修炼，逍遥自在。',
+    category: 'seclusion',
+    achievement: '归隐山林',
+    rarity: 'rare',
+  },
+  {
+    id: 'seclusion-mortal',
+    title: '隐居凡尘',
+    description: '修为有成，但选择隐居凡尘。体验人间烟火，逍遥自在。',
+    category: 'seclusion',
+    achievement: '隐居凡尘',
+    rarity: 'common',
+  },
+  {
+    id: 'seclusion-couple',
+    title: '与道侣双修',
+    description: '与道侣双修，归隐山林。从此只羡鸳鸯不羡仙，逍遥天地间。',
+    category: 'seclusion',
+    achievement: '与道侣归隐',
+    rarity: 'rare',
+  },
+  // ===== 堕落类结局 =====
+  {
+    id: 'corruption-demon',
+    title: '堕入魔道',
+    description: '堕入魔道，成为魔修。从此与正道为敌，杀伐无度。',
+    category: 'corruption',
+    achievement: '堕入魔道',
+    rarity: 'rare',
+  },
+  {
+    id: 'corruption-heart-demon',
+    title: '为心魔所控',
+    description: '为心魔所控，成为魔头。从此杀伐无度，最终自取灭亡。',
+    category: 'corruption',
+    achievement: '心魔控制',
+    rarity: 'rare',
+  },
+  // ===== 转世类结局 =====
+  {
+    id: 'reincarnation-rebirth',
+    title: '转世重生',
+    description: '肉身陨落，元神转世重生。带着前世的记忆，开始新的一生。',
+    category: 'reincarnation',
+    achievement: '转世重生',
+    rarity: 'rare',
+  },
+  {
+    id: 'reincarnation-memory-loss',
+    title: '失忆转世',
+    description: '肉身陨落，元神转世但失去记忆。开始全新的一生，不再有前世的羁绊。',
+    category: 'reincarnation',
+    achievement: '失忆转世',
+    rarity: 'common',
+  },
+  // ===== 传说类结局 =====
+  {
+    id: 'legendary-ancient-ancestor',
+    title: '一代宗师',
+    description: '开宗立派，成为一代宗师。门下弟子无数，传承万年。',
+    category: 'legendary',
+    achievement: '开宗立派',
+    rarity: 'epic',
+  },
+  {
+    id: 'legendary-realm-dominator',
+    title: '威震一方',
+    description: '威震一方，成为一方霸主。无人敢惹，门下弟子无数。',
+    category: 'legendary',
+    achievement: '威震一方',
+    rarity: 'epic',
+  },
+  {
+    id: 'legendary-timeline-sage',
+    title: '名留青史',
+    description: '修为有成，名留青史。被后人传颂，成为传说。',
+    category: 'legendary',
+    achievement: '名留青史',
+    rarity: 'epic',
+  },
+  // ===== 妖兽路线专属结局 =====
+  {
+    id: 'beast-ascension',
+    title: '妖兽飞升',
+    description: '历经磨难，妖兽之身渡劫飞升，成就妖仙之位。',
+    category: 'ascension',
+    achievement: '妖兽渡劫飞升',
+    rarity: 'legendary',
+  },
+  {
+    id: 'beast-become-human',
+    title: '化形成人',
+    description: '妖兽化形成人，从此踏入修仙界。妖兽之身成就真仙。',
+    category: 'ascension',
+    achievement: '化形成人',
+    rarity: 'epic',
+  },
+  {
+    id: 'beast-dragon-emperor',
+    title: '龙帝之位',
+    description: '龙族至尊，成就龙帝之位。统御万龙，威震三界。',
+    category: 'immortal',
+    achievement: '龙帝之位',
+    rarity: 'mythic',
+  },
+  {
+    id: 'beast-beast-emperor',
+    title: '兽帝之位',
+    description: '妖兽至尊，成就兽帝之位。统御万兽，威震山河。',
+    category: 'immortal',
+    achievement: '兽帝之位',
+    rarity: 'mythic',
+  },
+  {
+    id: 'beast-death-dao',
+    title: '陨落于化形天劫',
+    description: '渡化形天劫失败，魂飞魄散。',
+    category: 'death',
+    achievement: '化形天劫失败',
+    rarity: 'common',
+  },
+];
+
+export function getEndingById(id: string): EndingDef | undefined {
+  return ENDINGS.find((e) => e.id === id);
+}
+
+export function getEndingsByCategory(category: string): EndingDef[] {
+  return ENDINGS.filter((e) => e.category === category);
+}

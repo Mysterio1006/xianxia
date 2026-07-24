@@ -1,0 +1,24 @@
+:root {
+  /* 沉浸式水墨玄金主题色板 */
+  --bg-dark: #0d1015;      /* 极深水墨底色 */
+  --bg-panel: #15181f;     /* 面板底色 */
+  --bg-card: #1c1f26;      /* 卡片底色 */
+  --bg-card-hover: #232730;
+  
+  --border-light: rgba(193, 163, 118, 0.15);
+  --border-base: rgba(193, 163, 118, 0.3);
+  --border-gold: #735d40;  /* 暗金边框 */
+  
+  --text-main: #d3cbb8;    /* 骨白色正文 */
+  --text-muted: #88867e;   /* 暗淡文字 */
+  --text-dark: #52504a;
+  
+  --gold-primary: #c1a376; /* 核心修仙金 */
+  --gold-light: #e6ce9c;   /* 高光金 */
+  --gold-dark: #8c7355;    /* 沉淀金 */
+  
+  --color-danger: #9c4343; /* 血红 */
+  --color-success: #4a7c59;/* 翡翠玉 */
+  --color-info: #4a758c;   /* 幽冥蓝 */
+  --color-purple: #7a5c8c; /* 鸿蒙紫 */
+}

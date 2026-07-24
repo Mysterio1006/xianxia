@@ -1,0 +1,108 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
+<meta name="theme-color" content="#0b0e1a" />
+<title>修仙界·天道轮盘</title>
+
+<!-- 原生全局异常接管：必须放在最前面，捕获 ESM 加载失败和白屏问题 -->
+<script>
+  (function() {
+    function showAppNativeError(msg) {
+      var container = document.getElementById('appnative-error-overlay');
+      if (!container) {
+        container = document.createElement('div');
+        container.id = 'appnative-error-overlay';
+        container.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(10,14,26,0.95);z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;backdrop-filter:blur(10px);';
+        document.body.appendChild(container);
+      }
+
+      var box = document.createElement('div');
+      box.style.cssText = 'width:100%;max-width:600px;background:#1a2138;border:1px solid #d9504e;border-radius:8px;overflow:hidden;box-shadow:0 0 40px rgba(217,80,78,0.3);';
+
+      var header = document.createElement('div');
+      header.style.cssText = 'padding:12px 16px;background:rgba(217,80,78,0.15);border-bottom:1px solid #d9504e;display:flex;justify-content:space-between;align-items:center;';
+      
+      var title = document.createElement('span');
+      title.style.cssText = 'color:#d9504e;font-size:16px;font-weight:bold;letter-spacing:2px;';
+      title.innerText = '天道法则崩塌';
+
+      var actions = document.createElement('div');
+      actions.style.display = 'flex';
+      actions.style.gap = '10px';
+
+      var copyBtn = document.createElement('button');
+      copyBtn.innerText = '复制报错';
+      copyBtn.style.cssText = 'padding:6px 12px;background:#d9504e;color:#fff;border:none;border-radius:4px;cursor:pointer;font-size:12px;';
+      copyBtn.onclick = function() {
+        if (window.AppNative && window.AppNative.sys) {
+          window.AppNative.sys.copyToClipboard(msg);
+          copyBtn.innerText = '已复制';
+        } else if (navigator.clipboard) {
+          navigator.clipboard.writeText(msg).then(function() {
+            copyBtn.innerText = '已复制';
+          });
+        }
+        setTimeout(function() { copyBtn.innerText = '复制报错'; }, 2000);
+      };
+
+      var closeBtn = document.createElement('button');
+      closeBtn.innerText = '强行关闭';
+      closeBtn.style.cssText = 'padding:6px 12px;background:transparent;color:#d9504e;border:1px solid #d9504e;border-radius:4px;cursor:pointer;font-size:12px;';
+      closeBtn.onclick = function() {
+        container.removeChild(box);
+        if (container.childNodes.length === 0) {
+          document.body.removeChild(container);
+        }
+      };
+
+      actions.appendChild(copyBtn);
+      actions.appendChild(closeBtn);
+      header.appendChild(title);
+      header.appendChild(actions);
+
+      var content = document.createElement('div');
+      content.style.cssText = 'padding:16px;max-height:60vh;overflow-y:auto;';
+
+      var pre = document.createElement('pre');
+      pre.style.cssText = 'color:#ff9d4d;font-size:13px;line-height:1.5;white-space:pre-wrap;word-break:break-all;margin:0;font-family:monospace;';
+      pre.innerText = msg;
+
+      content.appendChild(pre);
+      box.appendChild(header);
+      box.appendChild(content);
+      container.appendChild(box);
+    }
+
+    window.addEventListener('error', function(e) {
+      showAppNativeError(e.error ? e.error.stack : (e.message + ' at ' + e.filename + ':' + e.lineno));
+    });
+
+    window.addEventListener('unhandledrejection', function(e) {
+      showAppNativeError('Unhandled Promise Rejection:\n' + (e.reason ? (e.reason.stack || e.reason) : 'Unknown'));
+    });
+  })();
+</script>
+
+<script type="importmap">
+{
+  "imports": {
+    "preact": "https://esm.sh/preact@10.19.6",
+    "preact/hooks": "https://esm.sh/preact@10.19.6/hooks",
+    "preact/compat": "https://esm.sh/preact@10.19.6/compat",
+    "preact/jsx-runtime": "https://esm.sh/preact@10.19.6/jsx-runtime",
+    "zustand": "https://esm.sh/zustand@4.5.2?alias=react:preact/compat&deps=preact@10.19.6",
+    "zustand/vanilla": "https://esm.sh/zustand@4.5.2/vanilla",
+    "zustand/middleware": "https://esm.sh/zustand@4.5.2/middleware?alias=react:preact/compat&deps=preact@10.19.6"
+  }
+}
+</script>
+<link rel="stylesheet" href="./src/styles/main.css" />
+</head>
+<body>
+<div id="app"></div>
+<script type="module" src="./src/main.tsx"></script>
+</body>
+</html>
