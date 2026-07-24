@@ -23,6 +23,7 @@ import type {
   ArtifactGrade,
   ArtifactSlot,
 } from './core';
+import type { GameEvent, EventResult } from './event';
 
 /** 灵根 */
 export interface SpiritualRoot {
@@ -140,8 +141,8 @@ export interface Appearance {
 /** 前世记忆（穿越者特有） */
 export interface PastLifeMemory {
   mode: TransmigrationMode;
-  /** 前世世界 */
-  originWorld: WorldType;
+  /** 前世世界（穿越者可能来自现代世界 'modern'） */
+  originWorld: WorldType | 'modern';
   /** 前世身份描述 */
   identity: string;
   /** 前世记忆碎片 */
@@ -175,6 +176,8 @@ export interface CharacterState {
   elapsedYears: number;
   /** 当前时间线（参考原版的时间线） */
   timelineEra: string | null;
+  /** 剧情时间快照（setStoryTime 效果使用） */
+  storyTime?: any;
   /** 剧情分支 */
   storyBranch: StoryBranch;
   /** 分支开始时的纪年 */

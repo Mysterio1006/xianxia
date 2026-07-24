@@ -412,10 +412,12 @@ export const MORE_EVENTS: GameEvent[] = [
     category: 'adventure',
     oneShot: true,
     realmRange: [2, 7],
-    triggerConditions: [cond.lacksFlag('hasSpiritBeast')],
+    worldTypes: ['cultivation', 'xuanhuan', 'high-martial'],
+    triggerConditions: [cond.lacksFlag('hasSpiritBeast'), cond.isHumanRoute()],
     results: [
-      makeResult({ id: 'me-res-1-tame', text: '驯服灵兽', wheelLabel: '驯服灵兽', weight: 50, effects: [fx.setFlag('hasSpiritBeast', true), fx.addTalent({ talentId: 'beast-tamer' }), fx.changeCultivationProgress(20)] }),
-      makeResult({ id: 'me-res-1-fail', text: '灵兽逃走', wheelLabel: '灵兽逃走', weight: 50, effects: [fx.setFlag('hasSpiritBeast', true), fx.advanceHumanTime(1)] }),
+      makeResult({ id: 'me-res-1-tame', text: '驯服灵兽，结为灵宠', wheelLabel: '驯服灵兽', weight: 50, effects: [fx.setFlag('hasSpiritBeast', true), fx.setFlag('beast-tamed', true), fx.setFlag('beast-acquired', true), fx.addTrait('spirit-pet-bond'), fx.addReputation(15), fx.changeCultivationProgress(20), fx.addLifespan(20), fx.advanceHumanTime(1)] }),
+      makeResult({ id: 'me-res-1-pact', text: '以血契之，缔结契约', wheelLabel: '血契灵兽', weight: 30, effects: [fx.setFlag('hasSpiritBeast', true), fx.setFlag('beast-contracted', true), fx.setFlag('beast-acquired', true), fx.addTrait('spirit-pet-bond'), fx.addTrait('beast-tamer-trait'), fx.changeCultivationProgress(35), fx.addLifespan(40), fx.advanceHumanTime(1)] }),
+      makeResult({ id: 'me-res-1-fail', text: '灵兽受惊逃走，未能收服', wheelLabel: '灵兽逃走', weight: 50, effects: [fx.advanceHumanTime(1)] }),
     ],
   }),
 

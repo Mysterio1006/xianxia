@@ -4,7 +4,7 @@
 import type { EventEffect } from '../types/event';
 import type { CharacterState, Artifact, SpiritBone, HistoryEntry } from '../types/state';
 import type { CultivationRoute, Gender, Faction } from '../types/core';
-import { REALMS, getRealmByIndex, isLifespanExceeded } from '../data/realms';
+import { REALMS, getRealmByIndex, isLifespanExceeded, getWorldLifespanCap, getMaxRealmIndex } from '../data/realms';
 import { ALL_ROOTS, rollSpiritualRoot } from '../data/spiritual-roots';
 import { DAO_BODIES } from '../data/dao-bodies';
 import { TALENTS, rollTalent } from '../data/talents';
@@ -142,8 +142,59 @@ const TRAIT_DESC: Record<string, string> = {
   'grief': '痛失所爱', 'revive-quest': '逆天改命之念', 'beast-king': '百兽之威',
   'tribulation-buff': '天道庇护', 'native-luck': '天地眷顾', 'sect-leader': '一派之尊',
   'immortal-trial': '天道试炼', 'couple-conflict': '道侣生隙', 'has-companion': '比翼双飞',
-  'spirit-fruit': '灵果淬体', 'savior': '普度众生'
+  'spirit-fruit': '灵果淬体', 'savior': '普度众生',
+  // 武侠/高武世界特质
+  'wanderer': '江湖游侠', 'hermit': '避世高人', 'iron-will': '钢铁意志',
+  'martial-master': '武学宗师', 'sword-saint': '剑圣', 'blade-king': '刀王',
+  'internal-energy': '内功深厚', 'body-tempering': '横练金身', 'lightness': '轻功卓绝',
+  'sect-disciple': '门派弟子', 'lone-knight': '独行侠客', 'famed': '名动江湖',
+  // 妖兽/灵宠
+  'beast-wisdom': '妖灵初启', 'beast-tamer-trait': '驯兽之能', 'spirit-pet-bond': '灵宠契约',
 };
+
+/** 称号文本字典 - 修复称号只显示 ID 的问题 */
+const TITLE_DESC: Record<string, string> = {
+  'centenarian': '百岁寿翁',
+  'lineage-master': '道统传承者',
+  'millennial-sage': '千载古贤',
+  'reincarnation-sage': '轮回悟道者',
+  'ten-millennium-ancestor': '万古老祖',
+  'sect-elder': '宗门长老',
+  'peak-master': '一峰之主',
+  'sect-leader-title': '一派掌门',
+  'alchemy-grandmaster': '炼丹宗师',
+  'refining-grandmaster': '炼器宗师',
+  'formation-grandmaster': '阵法宗师',
+  'beast-king-title': '万妖之王',
+  'sword-emperor': '剑帝',
+  'demon-emperor': '魔帝',
+  'dragon-emperor': '龙帝',
+  'martial-myth': '武林神话',
+  'void-breaker': '破碎虚空者',
+  'war-god': '武神',
+  'jianghu-leader': '武林盟主',
+  'lone-sword': '孤剑客',
+  'righteous-sage': '正道圣君',
+  'demonic-lord': '魔道巨擘',
+  'immortal-descendant': '仙人后裔',
+  'heaven-pride': '天之骄子',
+  'dao-companion-title': '比翼道侣',
+  'master-of-disciples': '桃李满门',
+  'beast-tamer-title': '驯兽大师',
+  'spirit-beast-master': '灵宠之主',
+  'treasure-hunter': '寻宝奇才',
+  'fortune-favored': '气运之子',
+};
+
+/** 特质文本查表（供 UI 与效果描述共用） */
+export function getTraitText(traitId: string): string {
+  return TRAIT_DESC[traitId] || traitId;
+}
+
+/** 称号文本查表（供 UI 与效果描述共用） */
+export function getTitleText(titleId: string): string {
+  return TITLE_DESC[titleId] || titleId;
+}
 
 export interface AppliedEffect {
   description: string;
@@ -152,13 +203,6 @@ export interface AppliedEffect {
 
 function cloneState(state: CharacterState): CharacterState {
   return JSON.parse(JSON.stringify(state));
-}
-
-/** 动态计算物理世界允许的最高境界突破上限 */
-function getMaxRealmIndex(worldType: string): number {
-  if (worldType === 'low-martial') return 5;  // 武林神话
-  if (worldType === 'high-martial') return 8; // 破碎虚空
-  return REALMS.length - 1;                   // 修仙界
 }
 
 export function applyEffect(state: CharacterState, effect: EventEffect): { state: CharacterState; description: string } {
@@ -544,7 +588,7 @@ export function applyEffect(state: CharacterState, effect: EventEffect): { state
     case 'addTrait':
       if (!s.traits.includes(effect.traitId)) {
         s.traits.push(effect.traitId);
-        const traitName = TRAIT_DESC[effect.traitId] || effect.traitId;
+        const traitName = getTraitText(effect.traitId);
         description = `感悟心境: ${traitName}`;
       }
       break;
@@ -552,13 +596,14 @@ export function applyEffect(state: CharacterState, effect: EventEffect): { state
     case 'addTitle':
       if (!s.titles.includes(effect.titleId)) {
         s.titles.push(effect.titleId);
-        description = `威名远扬，得号: ${effect.titleId}`;
+        const titleName = getTitleText(effect.titleId);
+        description = `威名远扬，得号: ${titleName}`;
       }
       break;
 
     case 'removeTitle':
       s.titles = s.titles.filter((t) => t !== effect.titleId);
-      description = `威名不再: ${effect.titleId}`;
+      description = `威名不再: ${getTitleText(effect.titleId)}`;
       break;
 
     case 'addBloodline':
@@ -827,7 +872,7 @@ export function applyEffect(state: CharacterState, effect: EventEffect): { state
       description = ``;
   }
 
-  if (!s.dead && isLifespanExceeded(s.age, s.realmIndex, s.bonusLifespan)) {
+  if (!s.dead && isLifespanExceeded(s.age, s.realmIndex, s.bonusLifespan, s.worldType)) {
     s.dead = true;
     s.deathReason = '寿元耗尽';
     description += ' 天人五衰，大限已至。';

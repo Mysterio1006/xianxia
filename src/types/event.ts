@@ -12,6 +12,7 @@ import type {
   StoryBranch,
   GodhoodId,
   TraitId,
+  TalentId,
   TitleId,
   DomainId,
   BloodlineId,
