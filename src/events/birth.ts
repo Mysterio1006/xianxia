@@ -125,8 +125,8 @@ export const BIRTH_EVENTS: GameEvent[] = [
     results: [
       makeResult({
         id: 'world-low-martial',
-        text: '低武世界 - 江湖武林，刀光剑影。修仙只是传说，万中无一',
-        wheelLabel: '低武世界',
+        text: '武侠世界 - 江湖武林，刀光剑影。修仙只是传说，万中无一',
+        wheelLabel: '武侠世界',
         weight: 80,
         effects: [
           fx.setWorldType('low-martial'),
@@ -272,7 +272,7 @@ export const BIRTH_EVENTS: GameEvent[] = [
     ],
   }),
 
-  // ===== 第六步：灵根觉醒 =====
+  // ===== 第六步：灵根觉醒（仅修仙/玄幻世界，物理隔离武侠与高武） =====
   makeEvent({
     id: 'birth-spiritual-root-awaken',
     title: '灵根觉醒',
@@ -280,7 +280,13 @@ export const BIRTH_EVENTS: GameEvent[] = [
     category: 'awakening',
     oneShot: true,
     minAge: 6,
-    triggerConditions: [cond.lacksFlag('characterSetupComplete'), cond.hasFlag('innateFoundationSet'), cond.lacksFlag('spiritualRootAwakened')],
+    worldTypes: ['cultivation', 'xuanhuan'],
+    triggerConditions: [
+      cond.lacksFlag('characterSetupComplete'),
+      cond.hasFlag('innateFoundationSet'),
+      cond.lacksFlag('spiritualRootAwakened'),
+      cond.anyOf(cond.worldTypeIs('cultivation'), cond.worldTypeIs('xuanhuan')),
+    ],
     results: [
       // 天灵根（5%）- 单一元素
       makeResult({
@@ -552,6 +558,86 @@ export const BIRTH_EVENTS: GameEvent[] = [
     ],
   }),
 
+  // ===== 第六步·武侠版：武学根骨测试（仅武侠/高武世界，物理隔离灵根） =====
+  makeEvent({
+    id: 'birth-martial-root-test',
+    title: '武学根骨测试',
+    description: '六岁时，家中请来武学师傅为你摸骨测资。你的武学根骨将决定日后武途的成就高低。此世并无灵根之说，唯武道至尊。',
+    category: 'awakening',
+    oneShot: true,
+    minAge: 6,
+    worldTypes: ['low-martial', 'high-martial'],
+    triggerConditions: [
+      cond.lacksFlag('characterSetupComplete'),
+      cond.hasFlag('innateFoundationSet'),
+      cond.lacksFlag('spiritualRootAwakened'),
+      cond.anyOf(cond.worldTypeIs('low-martial'), cond.worldTypeIs('high-martial')),
+    ],
+    results: [
+      makeResult({
+        id: 'martial-root-supreme',
+        text: '万中无一的武学奇才 - 根骨奇绝（5%）',
+        wheelLabel: '武学奇才',
+        weight: 25,
+        effects: [
+          fx.setFlag('spiritualRootAwakened', true),
+          fx.setFlag('martialRootTested', true),
+          fx.addTrait('martial-master'),
+          fx.addTitle('heaven-pride'),
+          fx.setAge(6),
+        ],
+      }),
+      makeResult({
+        id: 'martial-root-excellent',
+        text: '上佳根骨 - 骨清髓灵，习武事半功倍（25%）',
+        wheelLabel: '上佳根骨',
+        weight: 125,
+        effects: [
+          fx.setFlag('spiritualRootAwakened', true),
+          fx.setFlag('martialRootTested', true),
+          fx.addTrait('internal-energy'),
+          fx.setAge(6),
+        ],
+      }),
+      makeResult({
+        id: 'martial-root-good',
+        text: '中上根骨 - 资质尚可，勤能补拙（40%）',
+        wheelLabel: '中上根骨',
+        weight: 200,
+        effects: [
+          fx.setFlag('spiritualRootAwakened', true),
+          fx.setFlag('martialRootTested', true),
+          fx.addTrait('body-tempering'),
+          fx.setAge(6),
+        ],
+      }),
+      makeResult({
+        id: 'martial-root-ordinary',
+        text: '平庸根骨 - 资质一般，需苦练方成（25%）',
+        wheelLabel: '平庸根骨',
+        weight: 125,
+        effects: [
+          fx.setFlag('spiritualRootAwakened', true),
+          fx.setFlag('martialRootTested', true),
+          fx.setAge(6),
+        ],
+      }),
+      makeResult({
+        id: 'martial-root-poor',
+        text: '根骨拙劣 - 习武艰难，或可另辟蹊径（5%）',
+        wheelLabel: '根骨拙劣',
+        weight: 25,
+        effects: [
+          fx.setFlag('spiritualRootAwakened', true),
+          fx.setFlag('martialRootTested', true),
+          fx.addTrait('lightness'),
+          fx.setAge(6),
+        ],
+        riskLevel: 'risky',
+      }),
+    ],
+  }),
+
   // ===== 第七步：容貌评定 =====
   makeEvent({
     id: 'birth-appearance',
@@ -695,21 +781,23 @@ export const BIRTH_EVENTS: GameEvent[] = [
     ],
   }),
 
-  // ===== 进入修仙之路 =====
+  // ===== 进入修炼之路（修仙/玄幻世界：踏足修仙；武侠/高武世界：步入武途） =====
   makeEvent({
     id: 'enter-cultivation',
-    title: '踏入修仙',
-    description: '十二岁那年，你迎来了人生的转折点。修仙之路向你敞开，你将如何选择？',
+    title: '踏入修行',
+    description: '十二岁那年，你迎来了人生的转折点。修行之路向你敞开，你将如何选择？',
     category: 'qi-condensation',
     oneShot: true,
     minAge: 12,
     triggerConditions: [cond.lacksFlag('characterSetupComplete'), cond.hasFlag('childhoodBegan'), cond.lacksFlag('cultivationStarted')],
     results: [
+      // === 修仙/玄幻世界：修仙之路 ===
       makeResult({
         id: 'cultivation-self',
         text: '自学修炼 - 偶得一本残缺功法，自行摸索修炼',
         wheelLabel: '自学修炼',
         weight: 100,
+        conditions: [cond.anyOf(cond.worldTypeIs('xuanhuan'), cond.worldTypeIs('cultivation'))],
         effects: [
           fx.setFlag('cultivationStarted', true),
           fx.setFlag('cultivationMethod', 'self'),
@@ -747,17 +835,69 @@ export const BIRTH_EVENTS: GameEvent[] = [
           fx.setFaction({ faction: 'demonic' }),
         ],
       }),
+      // === 武侠/高武世界：武途之路（底层用 requiredBranch=1 名门正派 / =3 散人侠客） ===
+      makeResult({
+        id: 'cultivation-martial-sect-right',
+        text: '拜入武林名门正派 - 蒙师收录，成为名门正派弟子',
+        wheelLabel: '名门正派',
+        weight: 100,
+        conditions: [cond.anyOf(cond.worldTypeIs('low-martial'), cond.worldTypeIs('high-martial'))],
+        effects: [
+          fx.setFlag('cultivationStarted', true),
+          fx.setFlag('cultivationMethod', 'sect'),
+          fx.setFlag('martialSectJoined', true),
+          fx.setStoryBranch(1),
+          fx.setRealm(1),
+          fx.setFaction({ faction: 'righteous' }),
+          fx.addTechnique('basic-martial-art'),
+          fx.addTrait('sect-disciple'),
+        ],
+      }),
+      makeResult({
+        id: 'cultivation-martial-sect-evil',
+        text: '投身邪教魔门 - 拜入邪门，修习阴毒武功',
+        wheelLabel: '邪教魔门',
+        weight: 50,
+        conditions: [cond.anyOf(cond.worldTypeIs('low-martial'), cond.worldTypeIs('high-martial'))],
+        effects: [
+          fx.setFlag('cultivationStarted', true),
+          fx.setFlag('cultivationMethod', 'sect'),
+          fx.setFlag('martialSectJoined', true),
+          fx.setStoryBranch(2),
+          fx.setRealm(1),
+          fx.setFaction({ faction: 'demonic' }),
+          fx.addTechnique('basic-evil-art'),
+          fx.addTrait('sect-disciple'),
+        ],
+      }),
+      makeResult({
+        id: 'cultivation-martial-lone',
+        text: '独行江湖 - 不拜师门，做一名散人侠客',
+        wheelLabel: '散人侠客',
+        weight: 80,
+        conditions: [cond.anyOf(cond.worldTypeIs('low-martial'), cond.worldTypeIs('high-martial'))],
+        effects: [
+          fx.setFlag('cultivationStarted', true),
+          fx.setFlag('cultivationMethod', 'self'),
+          fx.setStoryBranch(3),
+          fx.setRealm(1),
+          fx.setFaction({ faction: 'wild' }),
+          fx.addTechnique('basic-martial-art'),
+          fx.addTrait('lone-knight'),
+        ],
+      }),
+      // === 兜底：放弃修行（无条件，防卡死） ===
       makeResult({
         id: 'cultivation-give-up',
-        text: '放弃修仙 - 自认资质平庸，放弃修仙之路',
-        wheelLabel: '放弃修仙',
+        text: '暂不修行 - 自认资质平庸，且先做个寻常百姓',
+        wheelLabel: '暂不修行',
         weight: 30,
-        conditions: [cond.spiritualRootGradeAtLeast('mixed')],
         effects: [
           fx.setFlag('cultivationStarted', true),
           fx.setFlag('gaveUpCultivation', true),
           fx.setRealm(0),
           fx.setFaction({ faction: 'neutral' }),
+          fx.setStoryBranch(3),
         ],
         riskLevel: 'risky',
       }),

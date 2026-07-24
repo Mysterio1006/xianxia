@@ -8,6 +8,7 @@ export const SECT_LIFE_EVENTS: GameEvent[] = [
   // === 早课晚课 ===
   makeEvent({
     id: 'sl-morning-lesson-1',
+    requiredBranch: 1,
     title: '晨钟早课',
     description: '晨钟响起，弟子齐聚大殿诵经打坐，开启一日修行。',
     category: 'sect',
@@ -23,6 +24,7 @@ export const SECT_LIFE_EVENTS: GameEvent[] = [
 
   makeEvent({
     id: 'sl-evening-lesson-1',
+    requiredBranch: 1,
     title: '晚课悟道',
     description: '夜幕降临，晚课上弟子们就日间修行所悟互相印证。',
     category: 'sect',
@@ -37,6 +39,7 @@ export const SECT_LIFE_EVENTS: GameEvent[] = [
 
   makeEvent({
     id: 'sl-sparring-1',
+    requiredBranch: 1,
     title: '师兄弟切磋',
     description: '修行之余，师兄弟相约于演武场切磋，以武证道，互相印证所学。',
     category: 'combat',
@@ -52,6 +55,7 @@ export const SECT_LIFE_EVENTS: GameEvent[] = [
 
   makeEvent({
     id: 'sl-patrol-1',
+    requiredBranch: 1,
     title: '巡山护道',
     description: '与同门结伴巡山，查探灵脉异动与外敌潜入。',
     category: 'sect',
@@ -66,6 +70,7 @@ export const SECT_LIFE_EVENTS: GameEvent[] = [
 
   makeEvent({
     id: 'sl-garden-herb-1',
+    requiredBranch: 1,
     title: '灵药园值日',
     description: '今日轮值灵药园，需浇灌灵泉、除草驱虫、记录药龄。',
     category: 'sect',
@@ -80,6 +85,7 @@ export const SECT_LIFE_EVENTS: GameEvent[] = [
 
   makeEvent({
     id: 'sl-garden-beast-1',
+    requiredBranch: 1,
     title: '灵兽园饲养',
     description: '今日值灵兽园，需喂养灵兽、清扫兽舍、记录灵兽状态。',
     category: 'sect',
@@ -94,6 +100,7 @@ export const SECT_LIFE_EVENTS: GameEvent[] = [
 
   makeEvent({
     id: 'sl-alchemy-duty-1',
+    requiredBranch: 1,
     title: '丹房值日',
     description: '今日值丹房，需添柴看火、记录丹炉温度、清理丹渣。',
     category: 'sect',
@@ -108,6 +115,7 @@ export const SECT_LIFE_EVENTS: GameEvent[] = [
 
   makeEvent({
     id: 'sl-gate-guard-1',
+    requiredBranch: 1,
     title: '山门守卫',
     description: '今日轮值山门，须盘查往来修士、登记拜山之人。',
     category: 'sect',
@@ -123,6 +131,7 @@ export const SECT_LIFE_EVENTS: GameEvent[] = [
   // === 师门任务 ===
   makeEvent({
     id: 'sl-mission-herb-1',
+    requiredBranch: 1,
     title: '采药任务',
     description: '师门发布采药任务，需前往外围山脉采集指定灵药。',
     category: 'sect',
@@ -137,6 +146,7 @@ export const SECT_LIFE_EVENTS: GameEvent[] = [
 
   makeEvent({
     id: 'sl-mission-escort-1',
+    requiredBranch: 1,
     title: '护送任务',
     description: '一位长老托你护送其家眷前往邻城，途中恐有匪类。',
     category: 'sect',
@@ -151,6 +161,7 @@ export const SECT_LIFE_EVENTS: GameEvent[] = [
 
   makeEvent({
     id: 'sl-mission-subjugate-1',
+    requiredBranch: 1,
     title: '讨伐任务',
     description: '附近出现一伙邪修为祸，师门派你随队前往讨伐。',
     category: 'sect',
@@ -165,6 +176,7 @@ export const SECT_LIFE_EVENTS: GameEvent[] = [
 
   makeEvent({
     id: 'sl-mission-investigate-1',
+    requiredBranch: 1,
     title: '调查任务',
     description: '近日山下城镇多起修士失踪，师门派你前往暗查。',
     category: 'sect',
@@ -179,6 +191,7 @@ export const SECT_LIFE_EVENTS: GameEvent[] = [
 
   makeEvent({
     id: 'sl-mission-rescue-1',
+    requiredBranch: 1,
     title: '救援任务',
     description: '一名师弟在外历练被困险地，师门命你速去救援。',
     category: 'sect',
@@ -193,6 +206,7 @@ export const SECT_LIFE_EVENTS: GameEvent[] = [
 
   makeEvent({
     id: 'sl-mission-treasure-1',
+    requiredBranch: 1,
     title: '寻宝任务',
     description: '师门得悉一处古修洞府现世，命你随队前往探索。',
     category: 'sect',
@@ -208,6 +222,7 @@ export const SECT_LIFE_EVENTS: GameEvent[] = [
   // === 弟子大比 ===
   makeEvent({
     id: 'sl-tournament-disciple-1',
+    requiredBranch: 1,
     title: '宗门弟子大比',
     description: '三年一度的宗门大比开始，外门内门弟子皆可参加，胜者得长老青睐。',
     category: 'combat',
@@ -216,13 +231,14 @@ export const SECT_LIFE_EVENTS: GameEvent[] = [
       makeResult({ id: 'sl-tournament-disciple-1-eliminated', text: '初赛即遭淘汰，但见识广博', wheelLabel: '初赛淘汰', weight: 60, effects: [fx.changeCultivationProgress(10), fx.advanceHumanTime(2)] }),
       makeResult({ id: 'sl-tournament-disciple-1-top10', text: '杀入前十，得师门嘉奖', wheelLabel: '杀入前十', weight: 35, effects: [fx.changeCultivationProgress(25), fx.addSpiritStones(150), fx.addReputation(10), fx.advanceHumanTime(2)] }),
       makeResult({ id: 'sl-tournament-disciple-1-top3', text: '力压群雄，进入前三', wheelLabel: '进入前三', weight: 18, effects: [fx.changeCultivationProgress(40), fx.addSpiritStones(300), fx.addTitle('sect-top-three'), fx.addReputation(20), fx.advanceHumanTime(2)] }),
-      makeResult({ id: 'sl-tournament-disciple-1-champion', text: '连战连捷，夺得大比魁首', wheelLabel: '夺魁', weight: 8, effects: [fx.changeCultivationProgress(60), fx.addSpiritStones(500), fx.addTitle('sect-champion'), fx.addTalent({ talentId: 'combat-genius' }), fx.addReputation(30), fx.advanceHumanTime(2)] }),
+      makeResult({ id: 'sl-tournament-disciple-1-champion', text: '连战连捷，夺得大比魁首', wheelLabel: '夺魁', weight: 8, effects: [fx.changeCultivationProgress(60), fx.addSpiritStones(500), fx.addTitle('sect-champion'), fx.addTrait('combat-genius'), fx.addReputation(30), fx.advanceHumanTime(2)] }),
       makeResult({ id: 'sl-tournament-disciple-1-injured', text: '比试中遭对手暗算，重伤退赛', wheelLabel: '暗算重伤', weight: 15, effects: [fx.setFlag('severelyInjured', true), fx.advanceHumanTime(2)], riskLevel: 'risky' }),
     ],
   }),
 
   makeEvent({
     id: 'sl-tournament-sword-1',
+    requiredBranch: 1,
     title: '论剑比试',
     description: '剑修一脉举办论剑会，以剑会友，剑道大进者得秘传剑诀。',
     category: 'combat',
@@ -237,6 +253,7 @@ export const SECT_LIFE_EVENTS: GameEvent[] = [
 
   makeEvent({
     id: 'sl-tournament-alchemy-1',
+    requiredBranch: 1,
     title: '丹道比试',
     description: '丹房一脉举办丹道比试，胜者可得长老亲传丹方。',
     category: 'alchemy',
@@ -251,6 +268,7 @@ export const SECT_LIFE_EVENTS: GameEvent[] = [
 
   makeEvent({
     id: 'sl-tournament-formation-1',
+    requiredBranch: 1,
     title: '阵法比试',
     description: '阵法一脉比试布阵破阵之能，胜者可得阵法师传承。',
     category: 'sect',
@@ -259,7 +277,7 @@ export const SECT_LIFE_EVENTS: GameEvent[] = [
       makeResult({ id: 'sl-tournament-formation-1-stuck', text: '困于师叔所布之阵，认输', wheelLabel: '困阵认输', weight: 55, effects: [fx.changeCultivationProgress(10), fx.advanceHumanTime(2)] }),
       makeResult({ id: 'sl-tournament-formation-1-break', text: '苦思一夜，破阵而出', wheelLabel: '破阵而出', weight: 30, effects: [fx.changeCultivationProgress(25), fx.addTechnique('basic-formation'), fx.addReputation(8), fx.advanceHumanTime(2)] }),
       makeResult({ id: 'sl-tournament-formation-1-master', text: '一炷香内破阵，得阵法师称号', wheelLabel: '速破得称', weight: 10, effects: [fx.addTechnique('master-formation'), fx.addTitle('formation-master'), fx.addReputation(20), fx.changeCultivationProgress(40), fx.advanceHumanTime(2)] }),
-      makeResult({ id: 'sl-tournament-formation-1-counter', text: '反布一阵，反困考官', wheelLabel: '反困考官', weight: 8, effects: [fx.addTechnique('counter-formation'), fx.addTalent({ talentId: 'formation-genius' }), fx.addReputation(25), fx.changeCultivationProgress(50), fx.advanceHumanTime(2)] }),
+      makeResult({ id: 'sl-tournament-formation-1-counter', text: '反布一阵，反困考官', wheelLabel: '反困考官', weight: 8, effects: [fx.addTechnique('counter-formation'), fx.addTrait('formation-genius'), fx.addReputation(25), fx.changeCultivationProgress(50), fx.advanceHumanTime(2)] }),
     ],
   }),
 
@@ -273,7 +291,7 @@ export const SECT_LIFE_EVENTS: GameEvent[] = [
     results: [
       makeResult({ id: 'sl-tournament-league-1-loss', text: '败于他宗高手之手', wheelLabel: '败北', weight: 50, effects: [fx.changeCultivationProgress(15), fx.advanceHumanTime(3)] }),
       makeResult({ id: 'sl-tournament-league-1-win', text: '为宗门争光，连胜数场', wheelLabel: '连胜数场', weight: 30, effects: [fx.changeCultivationProgress(35), fx.addSpiritStones(300), fx.addReputation(25), fx.advanceHumanTime(3)] }),
-      makeResult({ id: 'sl-tournament-league-1-mvp', text: '夺得联赛魁首，名动七宗', wheelLabel: '联赛夺魁', weight: 10, effects: [fx.changeCultivationProgress(60), fx.addSpiritStones(600), fx.addTitle('league-champion'), fx.addReputation(40), fx.addTalent({ talentId: 'combat-genius' }), fx.advanceHumanTime(3)] }),
+      makeResult({ id: 'sl-tournament-league-1-mvp', text: '夺得联赛魁首，名动七宗', wheelLabel: '联赛夺魁', weight: 10, effects: [fx.changeCultivationProgress(60), fx.addSpiritStones(600), fx.addTitle('league-champion'), fx.addReputation(40), fx.addTrait('combat-genius'), fx.advanceHumanTime(3)] }),
       makeResult({ id: 'sl-tournament-league-1-rivalry', text: '与他宗弟子结下梁子', wheelLabel: '结下梁子', weight: 20, effects: [fx.setFlag('hasEnemy', true), fx.changeCultivationProgress(20), fx.advanceHumanTime(3)] }),
     ],
   }),
@@ -281,6 +299,7 @@ export const SECT_LIFE_EVENTS: GameEvent[] = [
   // === 长老讲道 ===
   makeEvent({
     id: 'sl-elder-lecture-1',
+    requiredBranch: 1,
     title: '长老讲道',
     description: '一位闭关多年的太上长老出关，开坛讲道三日。',
     category: 'sect',
@@ -295,6 +314,7 @@ export const SECT_LIFE_EVENTS: GameEvent[] = [
 
   makeEvent({
     id: 'sl-elder-guidance-1',
+    requiredBranch: 1,
     title: '长老私下指点',
     description: '一位长老见你根骨不凡，私下指点你修行要诀。',
     category: 'sect',
@@ -309,6 +329,7 @@ export const SECT_LIFE_EVENTS: GameEvent[] = [
 
   makeEvent({
     id: 'sl-sect-secret-1',
+    requiredBranch: 1,
     title: '宗门秘闻',
     description: '偶然在禁地外听到两位长老密谈，似涉及宗门秘辛。',
     category: 'special',
@@ -326,6 +347,7 @@ export const SECT_LIFE_EVENTS: GameEvent[] = [
 
   makeEvent({
     id: 'sl-master-inherit-1',
+    requiredBranch: 1,
     title: '师徒传承',
     description: '你的师尊年事已高，决定传你毕生所学，并交代身后之事。',
     category: 'special',
@@ -343,6 +365,7 @@ export const SECT_LIFE_EVENTS: GameEvent[] = [
   // === 宗门冲突 ===
   makeEvent({
     id: 'sl-conflict-rival-1',
+    requiredBranch: 1,
     title: '敌对宗门袭击',
     description: '敌对宗门趁夜偷袭山门，护宗大阵告急，全员戒备。',
     category: 'combat',
@@ -357,6 +380,7 @@ export const SECT_LIFE_EVENTS: GameEvent[] = [
 
   makeEvent({
     id: 'sl-conflict-inner-1',
+    requiredBranch: 1,
     title: '内门倾轧',
     description: '内门弟子争抢稀缺资源，派系倾轧暗流涌动，你被卷入其中。',
     category: 'sect',
@@ -371,6 +395,7 @@ export const SECT_LIFE_EVENTS: GameEvent[] = [
 
   makeEvent({
     id: 'sl-conflict-traitor-1',
+    requiredBranch: 1,
     title: '揪出叛徒',
     description: '师门机密屡屡外泄，掌门命你暗中调查内奸。',
     category: 'sect',
@@ -385,6 +410,7 @@ export const SECT_LIFE_EVENTS: GameEvent[] = [
 
   makeEvent({
     id: 'sl-conflict-vein-1',
+    requiredBranch: 1,
     title: '灵脉争夺',
     description: '一处新现灵脉被邻宗觊觎，师门派你与同门前去占据。',
     category: 'combat',
@@ -400,6 +426,7 @@ export const SECT_LIFE_EVENTS: GameEvent[] = [
   // === 升级考核 ===
   makeEvent({
     id: 'sl-promote-elder-1',
+    requiredBranch: 1,
     title: '升任长老',
     description: '你修为有成，掌门欲破格提拔你为本门长老。',
     category: 'sect',
@@ -415,6 +442,7 @@ export const SECT_LIFE_EVENTS: GameEvent[] = [
 
   makeEvent({
     id: 'sl-promote-master-1',
+    requiredBranch: 1,
     title: '收徒授业',
     description: '宗门新收一批外门弟子，掌门命你择一收为亲传。',
     category: 'sect',
@@ -422,13 +450,14 @@ export const SECT_LIFE_EVENTS: GameEvent[] = [
     results: [
       makeResult({ id: 'sl-promote-master-1-genius', text: '收下一名天灵根弟子', wheelLabel: '收天灵根', weight: 25, effects: [fx.setFlag('slHasDisciple', true), fx.addReputation(25), fx.addLifespan(20), fx.changeCultivationProgress(20), fx.advanceHumanTime(2)] }),
       makeResult({ id: 'sl-promote-master-1-ordinary', text: '收下一名勤奋的普通弟子', wheelLabel: '收勤奋徒', weight: 50, effects: [fx.setFlag('slHasDisciple', true), fx.addReputation(10), fx.changeCultivationProgress(10), fx.advanceHumanTime(2)] }),
-      makeResult({ id: 'sl-promote-master-1-special', text: '收下一名身负特殊体质的孤儿', wheelLabel: '收特殊体', weight: 15, effects: [fx.setFlag('slHasDisciple', true), fx.addReputation(20), fx.addTalent({ talentId: 'master-bond' }), fx.changeCultivationProgress(25), fx.advanceHumanTime(2)] }),
+      makeResult({ id: 'sl-promote-master-1-special', text: '收下一名身负特殊体质的孤儿', wheelLabel: '收特殊体', weight: 15, effects: [fx.setFlag('slHasDisciple', true), fx.addReputation(20), fx.addTrait('master-bond'), fx.changeCultivationProgress(25), fx.advanceHumanTime(2)] }),
       makeResult({ id: 'sl-promote-master-1-betray', text: '所收弟子竟是别宗细作', wheelLabel: '收细作徒', weight: 8, effects: [fx.setFlag('slHasDisciple', true), fx.setFlag('hasEnemy', true), fx.addKarma(-5), fx.advanceHumanTime(3)], riskLevel: 'risky' }),
     ],
   }),
 
   makeEvent({
     id: 'sl-promote-peak-1',
+    requiredBranch: 1,
     title: '接任峰主',
     description: '一峰之主坐化，掌门命你接掌该峰，开府建制。',
     category: 'sect',
@@ -445,6 +474,7 @@ export const SECT_LIFE_EVENTS: GameEvent[] = [
   // === 藏经阁 ===
   makeEvent({
     id: 'sl-library-study-1',
+    requiredBranch: 1,
     title: '藏经阁研习',
     description: '今日入藏经阁研习功法，需以贡献点换取时辰。',
     category: 'sect',
@@ -459,6 +489,7 @@ export const SECT_LIFE_EVENTS: GameEvent[] = [
 
   makeEvent({
     id: 'sl-library-rare-1',
+    requiredBranch: 1,
     title: '藏经阁发现秘籍',
     description: '在藏经阁深处书架后，发现一本尘封的残卷，似乎无人问津。',
     category: 'special',
@@ -475,6 +506,7 @@ export const SECT_LIFE_EVENTS: GameEvent[] = [
 
   makeEvent({
     id: 'sl-library-forbidden-1',
+    requiredBranch: 1,
     title: '禁书区探索',
     description: '藏经阁深处有禁书区，存放邪法魔功，弟子严禁入内。',
     category: 'special',
@@ -557,6 +589,7 @@ export const SECT_LIFE_EVENTS: GameEvent[] = [
 
   makeEvent({
     id: 'sl-alliance-visit-1',
+    requiredBranch: 1,
     title: '友好宗门访问',
     description: '友好宗门派代表团来访交流，你被指派接待陪同。',
     category: 'sect',
@@ -587,6 +620,7 @@ export const SECT_LIFE_EVENTS: GameEvent[] = [
 
   makeEvent({
     id: 'sl-mission-death-1',
+    requiredBranch: 1,
     title: '任务途中遇害',
     description: '执行师门任务途中，遭遇埋伏，凶多吉少。',
     category: 'combat',

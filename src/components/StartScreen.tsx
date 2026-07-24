@@ -25,11 +25,11 @@ export function StartScreen() {
   return (
     <div className="screen start-screen">
       <div className="start-bg-decorations">
-        <div class="cloud cloud-1"></div>
-        <div class="cloud cloud-2"></div>
-        <div class="cloud cloud-3"></div>
-        <div class="mountain mountain-1"></div>
-        <div class="mountain mountain-2"></div>
+        <div className="cloud cloud-1"></div>
+        <div className="cloud cloud-2"></div>
+        <div className="cloud cloud-3"></div>
+        <div className="mountain mountain-1"></div>
+        <div className="mountain mountain-2"></div>
       </div>
 
       <div className="start-content">
@@ -39,9 +39,9 @@ export function StartScreen() {
         </div>
 
         <div className="title-divider">
-          <span class="divider-line"></span>
-          <span class="divider-symbol">※</span>
-          <span class="divider-line"></span>
+          <span className="divider-line"></span>
+          <span className="divider-symbol">※</span>
+          <span className="divider-line"></span>
         </div>
 
         <p className="game-description">

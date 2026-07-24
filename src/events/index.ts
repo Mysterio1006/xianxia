@@ -40,6 +40,7 @@ import { AGE_MILESTONE_EVENTS } from './age-milestone';
 import { PSEUDO_RANDOM_EVENTS } from './pseudo-random';
 import { WORLD_EVENTS } from './world-events';
 import { ENDING_PATHS_EVENTS } from './ending-paths';
+import { DEATH_EVENTS } from './death-events';
 
 export const ALL_EVENTS: GameEvent[] = [
   // === 原有事件 ===
@@ -79,6 +80,7 @@ export const ALL_EVENTS: GameEvent[] = [
   ...PSEUDO_RANDOM_EVENTS,    // 45 个伪随机判定事件
   ...WORLD_EVENTS,            // 30 个世界大事件
   ...ENDING_PATHS_EVENTS,     // 20 个新结局路径事件
+  ...DEATH_EVENTS,            // 死亡事件池（世界隔离 + 兜底逃生）
 ];
 
 export function getEventsByCategory(category: string): GameEvent[] {

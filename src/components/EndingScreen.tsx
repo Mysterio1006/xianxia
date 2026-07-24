@@ -49,9 +49,9 @@ export function EndingScreen() {
         <h1 className="ending-title">{endingTitle}</h1>
 
         <div className="ending-divider">
-          <span class="divider-line"></span>
-          <span class="divider-symbol">※</span>
-          <span class="divider-line"></span>
+          <span className="divider-line"></span>
+          <span className="divider-symbol">※</span>
+          <span className="divider-line"></span>
         </div>
 
         <p className="ending-description">{endingDescription}</p>

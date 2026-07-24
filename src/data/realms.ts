@@ -1,7 +1,9 @@
 // src/data/realms.ts
 // 境界系统 - 包含世界观隔离与小境界映射
+// 法则：所有世界初始寿命上限 = 100，随境界提升而增长，但不同世界增长率与上限不同
 
 import type { RealmDef } from '../types/data';
+import type { WorldType } from '../types/core';
 
 export const REALMS: RealmDef[] = [
   { id: 'mortal', index: 0, name: '凡人', description: '尚未踏入超凡门槛的凡夫俗子。', maxLifespan: 100, requiredProgress: 0, breakthroughDifficulty: 0, abilities: [], features: [] },
@@ -20,6 +22,39 @@ export const REALMS: RealmDef[] = [
 
 export function getRealmByIndex(index: number): RealmDef | undefined {
   return REALMS[Math.max(0, Math.min(REALMS.length - 1, index))];
+}
+
+/** 各世界允许的最高境界索引（物理天花板） */
+export function getMaxRealmIndex(worldType: string | undefined): number {
+  if (worldType === 'low-martial') return 5;  // 武林神话
+  if (worldType === 'high-martial') return 8; // 破碎虚空
+  if (worldType === 'xuanhuan') return 7;     // 大乘期（不可飞升）
+  return REALMS.length - 1;                    // 修仙界可至大罗金仙
+}
+
+/**
+ * 各世界随境界递增的寿命上限表。
+ * 法则：所有世界凡人期寿命 = 100；境界提升后寿命增加，但武侠世界增长极慢（凡人体系），
+ * 高武世界中等增长，玄幻/修仙世界按修仙体系快速增长，最终可达长生。
+ */
+const LIFESPAN_TABLE: Record<WorldType, number[]> = {
+  // 武侠世界：凡人为主，顶尖高手也不过延寿数十载
+  'low-martial':  [100, 110, 120, 140, 170, 200, 200, 200, 200, 200, 200, 200],
+  // 高武世界：武道通神可延寿，破碎虚空前极限约 500
+  'high-martial': [100, 120, 150, 200, 280, 380, 500, 650, 800, 800, 800, 800],
+  // 玄幻世界：斗帝可长生，但不可飞升
+  'xuanhuan':     [100, 150, 200, 300, 500, 800, 1500, 3000, 5000, 8000, 12000, 20000],
+  // 修仙世界：真仙以上长生不死
+  'cultivation':  [100, 150, 300, 500, 1000, 2000, 5000, 10000, 20000, Infinity, Infinity, Infinity],
+};
+
+/** 根据世界类型与境界返回当前寿命上限（含天花板截断） */
+export function getWorldLifespanCap(worldType: string | undefined, realmIndex: number): number {
+  const wt = (worldType as WorldType) ?? 'cultivation';
+  const table = LIFESPAN_TABLE[wt] ?? LIFESPAN_TABLE['cultivation'];
+  const maxIdx = getMaxRealmIndex(worldType);
+  const idx = Math.max(0, Math.min(maxIdx, realmIndex));
+  return table[idx] ?? 100;
 }
 
 /** 核心修复：根据所在世界返回对应的境界名称 */
@@ -50,9 +85,10 @@ export function getSubRealmName(progress: number): string {
   return '大圆满';
 }
 
-export function isLifespanExceeded(age: number, realmIndex: number, bonusLifespan?: number): boolean {
-  const realm = getRealmByIndex(realmIndex);
-  if (!realm || realm.maxLifespan === Infinity) return false;
-  const effective = realm.maxLifespan + (bonusLifespan ?? 0);
+/** 寿命是否已耗尽（按世界感知上限判定） */
+export function isLifespanExceeded(age: number, realmIndex: number, bonusLifespan?: number, worldType?: string): boolean {
+  const cap = getWorldLifespanCap(worldType, realmIndex);
+  if (cap === Infinity) return false;
+  const effective = cap + (bonusLifespan ?? 0);
   return age > effective;
 }

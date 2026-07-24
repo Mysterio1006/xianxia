@@ -203,9 +203,15 @@ export function getAvailableResults(state: CharacterState, event: any): any[] {
 /** 检查事件是否可触发 */
 export function canEventTrigger(state: CharacterState, event: any): boolean {
   // 世界观物理隔离修正
+  // low-martial(武侠) 绝对禁绝：灵根/炼丹/法宝/阵法/修仙宗门/飞升，及一切修仙境界专属类别
   if (state.worldType === 'low-martial') {
-    const blocked = ['alchemy', 'artifact', 'formation', 'tribulation', 'true-immortal', 'core-formation', 'nascent-soul', 'deity-transform', 'integration', 'mahayana'];
+    const blocked = ['alchemy', 'artifact', 'formation', 'tribulation', 'true-immortal', 'core-formation', 'nascent-soul', 'deity-transform', 'integration', 'mahayana', 'bloodline'];
     if (blocked.includes(event.category)) return false;
+    // 修仙境界专属类别（qi-condensation/foundation 描述灵气筑基），仅当事件显式允许武侠世界时才放行
+    const cultivationRealms = ['qi-condensation', 'foundation'];
+    if (cultivationRealms.includes(event.category) && !(event.worldTypes && event.worldTypes.includes('low-martial'))) {
+      return false;
+    }
     // 强制截断跨界事件
     if (event.realmRange && event.realmRange[0] > 5) return false;
   } else if (state.worldType === 'high-martial') {
@@ -219,23 +225,23 @@ export function canEventTrigger(state: CharacterState, event: any): boolean {
 
   if (event.routes && event.routes.length > 0 && !event.routes.includes(state.route)) return false;
   if (event.worldTypes && event.worldTypes.length > 0 && !event.worldTypes.includes(state.worldType)) return false;
-  
+
   if (event.realmRange) {
     const [min, max] = event.realmRange;
     if (state.realmIndex < min || state.realmIndex > max) return false;
   }
-  
+
   if (event.minAge !== undefined && state.age < event.minAge) return false;
   if (event.maxAge !== undefined && state.age > event.maxAge) return false;
   if (event.requiredBranch !== undefined && event.requiredBranch !== null && state.storyBranch !== event.requiredBranch) return false;
-  
+
   if (event.requiredFlags) {
     for (const flag of event.requiredFlags) if (!state.flags?.[flag]) return false;
   }
   if (event.excludedFlags) {
     for (const flag of event.excludedFlags) if (state.flags?.[flag]) return false;
   }
-  
+
   if (!evaluateAll(state, event.triggerConditions)) return false;
   if (event.oneShot && state.consumedEvents?.includes(event.id)) return false;
 
